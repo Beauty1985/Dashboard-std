@@ -1,0 +1,6 @@
+{
+  "name": "BU Student Analytics",
+  "description": "Web application for student data analytics dashboard at Bangkok University with Firebase Auth and Firestore support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

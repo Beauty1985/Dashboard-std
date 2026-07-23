@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-primary: #1E3A5F;
+  --color-secondary: #2563EB;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-danger: #DC2626;
+  --color-background-custom: #F8FAFC;
+  --color-surface-custom: #FFFFFF;
+  --color-text-main: #1E293B;
+  --color-text-sub: #64748B;
+}
+
+/* Custom global styles to match design request */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background-custom);
+  color: var(--color-text-main);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Print Styles optimization for beautiful PDF reports with proper margins */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12px !important;
+  }
+  
+  /* Ensure proper print margins: กั้นหน้า กั้นหลัง ขอบเขตบน ขอบเขตล่าง */
+  @page {
+    margin: 20mm 15mm 20mm 15mm;
+  }
+  
+  /* Hide interactive elements like filter bars, buttons, nav on print */
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Ensure cards look elegant and crisp, without shadows but with clean borders */
+  .print-card {
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 1.5rem !important;
+    padding: 1.5rem !important;
+    background: #ffffff !important;
+  }
+
+  /* Specific page break for sectioning reports */
+  .page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  
+  /* Ensure text colors are high contrast for printing */
+  .text-primary, .text-text-main {
+    color: #000000 !important;
+  }
+  
+  .text-text-sub {
+    color: #475569 !important;
+  }
+}
